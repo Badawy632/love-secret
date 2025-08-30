@@ -1,0 +1,133 @@
+from pathlib import Path
+import zipfile
+
+# محتوى صفحة HTML مع الرسالة السرية والتحسينات
+html_content = """<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>💖 Love Secret 💖</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(270deg, #ff758c, #ff7eb3, #ff8fa3);
+      background-size: 600% 600%;
+      animation: gradientBG 12s ease infinite;
+      font-family: 'Arial', sans-serif;
+      overflow: hidden;
+    }
+
+    @keyframes gradientBG {
+      0% {background-position: 0% 50%;}
+      50% {background-position: 100% 50%;}
+      100% {background-position: 0% 50%;}
+    }
+
+    h1 {
+      color: white;
+      font-size: 2.5em;
+      text-shadow: 0 0 20px rgba(255,255,255,0.8);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+
+    .heart {
+      position: absolute;
+      color: rgba(255,255,255,0.8);
+      font-size: 20px;
+      animation: floatUp 6s linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(100vh) scale(0.5); opacity: 0; }
+      50% { opacity: 1; }
+      100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 12px 24px;
+      border: none;
+      border-radius: 30px;
+      background: white;
+      color: #ff5e78;
+      font-size: 1.2em;
+      cursor: pointer;
+      font-weight: bold;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      transition: all 0.3s ease;
+    }
+
+    button:hover {
+      transform: scale(1.1);
+      background: #ff5e78;
+      color: white;
+    }
+
+    #secretMessage {
+      display: none;
+      margin-top: 20px;
+      background: rgba(255,255,255,0.15);
+      padding: 20px;
+      border-radius: 15px;
+      color: white;
+      font-size: 1.4em;
+      line-height: 1.8;
+      box-shadow: 0 0 15px rgba(255,255,255,0.4);
+      animation: fadeIn 1s ease forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div style="text-align:center;">
+    <h1>💖 رسالة حب سرية 💖</h1>
+    <button onclick="showMessage()">افتح الرسالة 💌</button>
+    <div id="secretMessage">من أول لحظة شوفتك فيها وأنا قلبي داب ❤️<br> إنت مش بس حبي... إنت عالمي كله 🌍💫<br> نفسي أفضل جنبك طول العمر 💍✨</div>
+  </div>
+
+  <script>
+    function showMessage(){
+      document.getElementById('secretMessage').style.display = 'block';
+    }
+
+    // قلوب عشوائية
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = Math.random() * 20 + 10 + "px";
+      heart.innerText = "💖";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 6000);
+    }
+    setInterval(createHeart, 500);
+  </script>
+</body>
+</html>
+"""
+
+# حفظ الملف HTML
+html_path = Path("/mnt/data/love-secret.html")
+html_path.write_text(html_content, encoding="utf-8")
+
+# إنشاء ملف مضغوط ZIP
+zip_path = Path("/mnt/data/love-secret.zip")
+with zipfile.ZipFile(zip_path, 'w') as zipf:
+    zipf.write(html_path, arcname="love-secret.html")
+
+zip_path
